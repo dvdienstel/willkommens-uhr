@@ -6,93 +6,60 @@
 <title>Uhr</title>
 <style>
   :root { --bg:#F4ECE4; --pink:#F7A2C3; --wine:#650020; --org:#F26223; --txt:#3A0A16; --gr:#8A6F68; --soft:#E9DCD0; }
-  * { box-sizing:border-box; margin:0; padding:0; }
+  * { margin:0; padding:0; box-sizing:border-box; }
   html, body { height:100%; background:var(--bg); }
-  body { display:flex; align-items:center; justify-content:center; font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; color:var(--txt); overflow:hidden; }
-  .w { width:min(100vw, 100vh); height:min(100vw, 100vh); padding:6%; display:flex; flex-direction:column; justify-content:space-between; }
-  .gruss { font-size:clamp(9px,3.4vw,15px); letter-spacing:.16em; text-transform:uppercase; color:var(--gr); }
-  .uhr { display:flex; align-items:center; justify-content:center; gap:3%; }
-  .karte { position:relative; width:42%; aspect-ratio:1/1.08; font-family:Georgia,'Times New Roman',serif; font-size:clamp(34px,17vw,86px); perspective:400px; }
-  .karte > div { position:absolute; left:0; width:100%; height:50%; overflow:hidden; background:var(--wine); color:var(--bg); display:flex; justify-content:center; }
-  .karte span { position:absolute; left:0; width:100%; height:200%; display:flex; align-items:center; justify-content:center; line-height:1; }
-  .o { top:0; border-radius:14px 14px 0 0; }
-  .o span { top:0; }
-  .u { bottom:0; border-radius:0 0 14px 14px; background:#7a0a2e !important; }
-  .u span { bottom:0; }
-  .klapp { z-index:3; transform-origin:bottom; visibility:hidden; }
-  .karte.flip .klapp { visibility:visible; }
-  .klapp.oben { top:0; border-radius:14px 14px 0 0; }
-  .klapp.unten { top:50%; transform-origin:top; transform:rotateX(90deg); border-radius:0 0 14px 14px; background:#7a0a2e !important; }
-  .karte.flip .klapp.oben { animation:oben .3s ease-in forwards; }
-  .karte.flip .klapp.unten { animation:unten .3s .3s ease-out forwards; }
-  @keyframes oben { to { transform:rotateX(-90deg); } }
-  @keyframes unten { to { transform:rotateX(0deg); } }
-  .karte::after { content:""; position:absolute; left:0; right:0; top:calc(50% - 1px); height:2px; background:var(--pink); z-index:5; opacity:.7; }
-  .punkt { display:flex; flex-direction:column; gap:14px; }
-  .punkt i { width:clamp(5px,1.6vw,9px); height:clamp(5px,1.6vw,9px); border-radius:50%; background:var(--org); animation:blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity:.18; } }
-  .datum { display:flex; justify-content:space-between; align-items:flex-end; }
-  .tag { font-family:Georgia,'Times New Roman',serif; font-size:clamp(18px,7.4vw,34px); color:var(--txt); line-height:1.1; }
-  .tag em { color:var(--wine); }
-  .sub { font-size:clamp(9px,3.2vw,14px); color:var(--gr); margin-top:4px; }
-  .kw { background:var(--pink); color:var(--wine); border-radius:999px; padding:.35em .9em; font-size:clamp(9px,3.2vw,14px); white-space:nowrap; }
-  .bar { height:5px; border-radius:3px; background:var(--soft); overflow:hidden; margin-top:3%; }
-  .bar b { display:block; height:100%; background:var(--org); width:0; transition:width 1s; }
+  body { display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  svg { width:min(100vw,100vh); height:min(100vw,100vh); display:block; }
+  .t { font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; }
+  .s { font-family:Georgia,'Times New Roman',serif; }
+  .hand { transform-origin:200px 200px; }
 </style>
 </head>
 <body>
-<div class="w">
-  <div class="gruss" id="gruss"></div>
-  <div class="uhr">
-    <div class="karte" id="h"></div>
-    <div class="punkt"><i></i><i></i></div>
-    <div class="karte" id="m"></div>
-  </div>
-  <div>
-    <div class="datum">
-      <div><div class="tag" id="tag"></div><div class="sub" id="sub"></div></div>
-      <div class="kw" id="kw"></div>
-    </div>
-    <div class="bar"><b id="bar"></b></div>
-  </div>
-</div>
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="200" cy="200" r="188" fill="#F7A2C3" opacity=".35"/>
+  <circle cx="200" cy="200" r="170" fill="#FFFFFF"/>
+  <circle cx="200" cy="200" r="170" fill="none" stroke="#650020" stroke-width="3"/>
+  <g id="ticks"></g>
+  <text class="t" x="200" y="128" text-anchor="middle" font-size="12" letter-spacing="3" fill="#8A6F68" id="gruss"></text>
+  <rect x="150" y="236" width="100" height="34" rx="17" fill="#650020"/>
+  <text class="s" x="200" y="259" text-anchor="middle" font-size="18" fill="#F4ECE4" id="datum"></text>
+  <text class="t" x="200" y="296" text-anchor="middle" font-size="11" letter-spacing="2" fill="#8A6F68" id="kw"></text>
+  <line id="hh" class="hand" x1="200" y1="200" x2="200" y2="130" stroke="#650020" stroke-width="9" stroke-linecap="round"/>
+  <line id="mh" class="hand" x1="200" y1="200" x2="200" y2="92" stroke="#650020" stroke-width="6" stroke-linecap="round"/>
+  <line id="sh" class="hand" x1="200" y1="222" x2="200" y2="84" stroke="#F26223" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="200" cy="200" r="9" fill="#F26223"/>
+  <circle cx="200" cy="200" r="3.5" fill="#FFFFFF"/>
+</svg>
 <script>
-const TZ = 'Europe/Berlin';
-const WT = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
-const MON = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-function jetzt() {
-  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'})
-    .formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,+x.value]));
-  const d = new Date(Date.UTC(p.year,p.month-1,p.day));
+const TZ='Europe/Berlin';
+const WT=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const g=document.getElementById('ticks');
+for(let i=0;i<60;i++){
+  const a=i*6*Math.PI/180, gross=i%5===0, r1=gross?142:152, r2=162;
+  const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+  l.setAttribute('x1',200+Math.sin(a)*r1);l.setAttribute('y1',200-Math.cos(a)*r1);
+  l.setAttribute('x2',200+Math.sin(a)*r2);l.setAttribute('y2',200-Math.cos(a)*r2);
+  l.setAttribute('stroke',gross?'#650020':'#F7A2C3');l.setAttribute('stroke-width',gross?3:1.5);l.setAttribute('stroke-linecap','round');
+  g.appendChild(l);
+}
+function jetzt(){
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'}).formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,+x.value]));
+  const d=new Date(Date.UTC(p.year,p.month-1,p.day));
   return {y:p.year,mo:p.month,d:p.day,h:p.hour,mi:p.minute,s:p.second,wd:d.getUTCDay(),date:d};
 }
-function kw(date){ const t=new Date(date); t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7)); const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1)); return Math.ceil(((t-y0)/864e5+1)/7); }
-function aufbau(el, wert){
-  el.innerHTML = '<div class="o"><span>'+wert+'</span></div><div class="u"><span>'+wert+'</span></div><div class="klapp oben"><span></span></div><div class="klapp unten"><span></span></div>';
-  el.dataset.w = wert;
-}
-function setze(el, neu){
-  if (el.dataset.w === neu) return;
-  const alt = el.dataset.w;
-  const o=el.querySelector('.o span'), u=el.querySelector('.u span'), ko=el.querySelector('.klapp.oben span'), ku=el.querySelector('.klapp.unten span');
-  o.textContent = neu; ko.textContent = alt; ku.textContent = neu; u.textContent = alt;
-  el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip');
-  setTimeout(()=>{ u.textContent = neu; el.classList.remove('flip'); }, 620);
-  el.dataset.w = neu;
-}
-const H=document.getElementById('h'), M=document.getElementById('m');
-let init=false;
+function kw(date){const t=new Date(date);t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7));const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y0)/864e5+1)/7);}
 function tick(){
-  const n=jetzt(), hh=String(n.h).padStart(2,'0'), mm=String(n.mi).padStart(2,'0');
-  if(!init){ aufbau(H,hh); aufbau(M,mm); init=true; } else { setze(H,hh); setze(M,mm); }
-  const g = n.h<5?'Gute Nacht':n.h<11?'Guten Morgen':n.h<14?'Mahlzeit':n.h<18?'Guten Tag':'Guten Abend';
-  document.getElementById('gruss').textContent = g;
-  document.getElementById('tag').innerHTML = WT[n.wd]+', <em>'+n.d+'.</em>';
-  document.getElementById('sub').textContent = MON[n.mo-1]+' '+n.y;
-  document.getElementById('kw').textContent = 'KW '+kw(n.date);
-  document.getElementById('bar').style.width = ((n.h*60+n.mi)/1440*100).toFixed(1)+'%';
+  const n=jetzt();
+  document.getElementById('hh').style.transform='rotate('+(((n.h%12)+n.mi/60)*30)+'deg)';
+  document.getElementById('mh').style.transform='rotate('+((n.mi+n.s/60)*6)+'deg)';
+  document.getElementById('sh').style.transform='rotate('+(n.s*6)+'deg)';
+  document.getElementById('gruss').textContent=n.h<5?'GUTE NACHT':n.h<11?'GUTEN MORGEN':n.h<14?'MAHLZEIT':n.h<18?'GUTEN TAG':'GUTEN ABEND';
+  document.getElementById('datum').textContent=WT[n.wd]+' '+n.d+'.';
+  document.getElementById('kw').textContent='KW '+kw(n.date)+' · '+MON[n.mo-1].toUpperCase();
 }
-tick(); setInterval(tick, 1000);
+tick();setInterval(tick,1000);
 </script>
 </body>
 </html>
