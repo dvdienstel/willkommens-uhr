@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referendariat-Zähler</title>
+<style>
+  :root { --bg:#F9CADC; --card:#FBDCE8; --pink:#F7A2C3; --wine:#650020; --org:#F26223; --txt:#3A0A16; --gr:#7A4A58; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; background:var(--bg); }
+  body { display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  svg { width:min(100vw,100vh); height:min(100vw,100vh); display:block; }
+  .t { font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; }
+  .s { font-family:Georgia,'Times New Roman',serif; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <rect x="10" y="10" width="380" height="380" rx="30" fill="#FBDCE8"/>
+  <text class="t" x="34" y="52" font-size="11" letter-spacing="2.4" fill="#7A4A58">REFERENDARIAT · BIS SOMMERFERIEN 2028</text>
+  <text class="s" id="gross" x="34" y="142" font-size="96" fill="#650020">0</text>
+  <text class="t" id="einheit" x="34" y="182" font-size="16" fill="#7A4A58">Tage</text>
+  <text class="s" id="wochen" x="366" y="142" text-anchor="end" font-size="20" font-style="italic" fill="#F26223"></text>
+  <rect x="34" y="204" width="332" height="14" rx="7" fill="#FFFFFF"/>
+  <rect id="balken" x="34" y="204" width="14" height="14" rx="7" fill="#F26223"/>
+  <text class="t" id="prozent" x="34" y="240" font-size="12" fill="#3A0A16"></text>
+  <text class="t" id="mitte" x="366" y="240" text-anchor="end" font-size="12" fill="#7A4A58"></text>
+  <rect x="34" y="264" width="160" height="56" rx="28" fill="#FFFFFF"/>
+  <text class="t" x="54" y="287" font-size="9.5" letter-spacing="1.6" fill="#7A4A58">START</text>
+  <text class="s" id="startzeile" x="54" y="308" font-size="17" fill="#650020"></text>
+  <rect x="206" y="264" width="160" height="56" rx="28" fill="#650020"/>
+  <text class="t" x="226" y="287" font-size="9.5" letter-spacing="1.6" fill="#F7A2C3">ENDE</text>
+  <text class="s" id="endzeile" x="226" y="308" font-size="17" fill="#FFFFFF"></text>
+  <text class="t" x="34" y="358" font-size="10.5" fill="#7A4A58" id="fuss"></text>
+</svg>
+<script>
+const TZ='Europe/Berlin';
+const START=Date.UTC(2027,1,1);          // 01.02.2027
+const ENDE=Date.UTC(2028,6,27);          // Sommerferien BW beginnen 27.07.2028 (laut Kalenderportalen, ohne Gewähr)
+const TAG=86400000;
+function heute(){
+  const p=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);
+  return Date.UTC(p[0],p[1]-1,p[2]);
+}
+function fmt(ms){const d=new Date(ms);return String(d.getUTCDate()).padStart(2,'0')+'.'+String(d.getUTCMonth()+1).padStart(2,'0')+'.'+d.getUTCFullYear();}
+function z(id,t){document.getElementById(id).textContent=t;}
+function tick(){
+  const h=heute();
+  const bisEnde=Math.round((ENDE-h)/TAG);
+  const bisStart=Math.round((START-h)/TAG);
+  const gesamt=Math.round((ENDE-START)/TAG);
+  const vergangen=Math.min(gesamt,Math.max(0,Math.round((h-START)/TAG)));
+  const anteil=vergangen/gesamt;
+  z('gross',String(Math.max(0,bisEnde)));
+  z('einheit',Math.abs(bisEnde)===1?'Tag bis zu den Sommerferien':'Tage bis zu den Sommerferien');
+  z('wochen',bisEnde>0?('≈ '+Math.ceil(bisEnde/7)+' Wochen'):'geschafft');
+  document.getElementById('balken').setAttribute('width',Math.max(14,332*anteil).toFixed(1));
+  z('prozent',bisStart>0?'Noch nicht gestartet':(Math.round(anteil*100)+' % geschafft'));
+  z('mitte',bisStart>0?'':('Tag '+(vergangen+1)+' von '+(gesamt+1)));
+  z('startzeile',bisStart>0?('in '+bisStart+(bisStart===1?' Tag':' Tagen')):(bisStart===0?'heute':('seit '+(-bisStart)+(bisStart===-1?' Tag':' Tagen'))));
+  z('endzeile',fmt(ENDE));
+  z('fuss','Start '+fmt(START)+' · Dauer ca. 18 Monate');
+}
+tick();
+setInterval(tick,60000);
+</script>
+</body>
+</html>
