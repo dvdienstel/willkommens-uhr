@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Uhr</title>
 <style>
-  :root { --bg:#F4ECE4; --pink:#F7A2C3; --wine:#650020; --org:#F26223; --txt:#3A0A16; --gr:#8A6F68; --soft:#E9DCD0; }
+  :root { --bg:#F7A2C3; --pink:#F7A2C3; --wine:#650020; --org:#F26223; --txt:#3A0A16; --gr:#8A6F68; --soft:#E9DCD0; }
   * { margin:0; padding:0; box-sizing:border-box; }
   html, body { height:100%; background:var(--bg); }
   body { display:flex; align-items:center; justify-content:center; overflow:hidden; }
@@ -17,7 +17,7 @@
 </head>
 <body>
 <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="200" cy="200" r="188" fill="#F7A2C3" opacity=".35"/>
+  <circle cx="200" cy="200" r="188" fill="#FBDCE8"/>
   <circle cx="200" cy="200" r="170" fill="#FFFFFF"/>
   <circle cx="200" cy="200" r="170" fill="none" stroke="#650020" stroke-width="3"/>
   <g id="ticks"></g>
@@ -41,7 +41,7 @@ for(let i=0;i<60;i++){
   const l=document.createElementNS('http://www.w3.org/2000/svg','line');
   l.setAttribute('x1',200+Math.sin(a)*r1);l.setAttribute('y1',200-Math.cos(a)*r1);
   l.setAttribute('x2',200+Math.sin(a)*r2);l.setAttribute('y2',200-Math.cos(a)*r2);
-  l.setAttribute('stroke',gross?'#650020':'#F7A2C3');l.setAttribute('stroke-width',gross?3:1.5);l.setAttribute('stroke-linecap','round');
+  l.setAttribute('stroke',gross?'#650020':'#F26223');l.setAttribute('stroke-width',gross?3:1.5);l.setAttribute('stroke-linecap','round');
   g.appendChild(l);
 }
 function jetzt(){
